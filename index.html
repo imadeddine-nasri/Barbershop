@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-dark text-bone antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbershop</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0F141E" />
+  <meta
+    name="description"
+    content="Since 2004, Harlow & Sons has been a home for classic barbering — sharp cuts, closer shaves and unwavering attention to detail."
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600..900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter:wght@400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#141821',
+            dark: '#0F141E',
+            mid: '#433A2D',
+            brass: '#B8893A',
+            'brass-hi': '#D2A65A',
+            bone: '#F1EEE8',
+            paper: '#F7F4ED',
+            body: '#2B2F38',
+            caption: '#30343d'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"DM Mono"', 'monospace'],
+            archivo: ['Archivo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-dark font-sans font-normal overflow-x-hidden">
+  <!-- Fixed Navigation -->
+  <header
+    id="nav"
+    class="nav font-wide fixed top-0 left-0 right-0 z-[100] flex items-center justify-between text-bone transition-colors duration-[400ms] py-[calc(18*var(--u))] px-[calc(38*var(--u))] gap-[calc(20*var(--u))] max-md:py-[calc(16*var(--u))] max-md:px-[calc(16*var(--u))]"
+  >
+    <div class="flex items-center gap-[calc(16*var(--u))]">
+      <a
+        id="wordmark"
+        href="#top"
+        aria-label="Harlow & Sons"
+        class="wordmark js-scroll-top flex items-center gap-[calc(10*var(--u))] opacity-0 transition-colors duration-[400ms]"
+      >
+        <svg class="w-[calc(22*var(--u))] h-[calc(22*var(--u))] text-brass-hi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="6" cy="6" r="3" />
+          <circle cx="6" cy="18" r="3" />
+          <line x1="20" y1="4" x2="8.12" y2="15.88" />
+          <line x1="14.47" y1="14.48" x2="20" y2="20" />
+          <line x1="8.12" y1="8.12" x2="12" y2="12" />
+        </svg>
+        <span class="flex flex-col leading-none">
+          <span class="font-serif normal-case text-[calc(18*var(--u))] max-md:text-[calc(14*var(--u))] tracking-[0.06em] text-bone font-normal">HARLOW &amp; SONS</span>
+          <span class="font-mono text-[calc(8.5*var(--u))] tracking-[0.26em] text-brass-hi mt-[calc(2*var(--u))] max-md:hidden">PREMIUM STYLE</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Center Glass Nav Pills -->
+    <nav id="navPill" class="nav-pill hidden lg:flex items-center gap-[calc(6*var(--u))] px-[calc(8*var(--u))] py-[calc(6*var(--u))] rounded-full border border-white/15 bg-black/25 backdrop-blur-md font-sans normal-case text-[calc(13*var(--u))] font-medium opacity-0 pointer-events-none" aria-label="Quick navigation">
+      <a href="#top" class="js-scroll-top px-[calc(14*var(--u))] py-[calc(7*var(--u))] rounded-full border border-brass-hi/45 bg-brass/15 text-brass-hi transition">Home</a>
+      <a href="#services" class="js-menu-link px-[calc(14*var(--u))] py-[calc(7*var(--u))] rounded-full hover:text-brass-hi transition" data-target="services">Services</a>
+      <a href="#story" class="js-scroll-story px-[calc(14*var(--u))] py-[calc(7*var(--u))] rounded-full hover:text-brass-hi transition">About</a>
+      <a href="#prices" class="js-scroll-prices px-[calc(14*var(--u))] py-[calc(7*var(--u))] rounded-full hover:text-brass-hi transition">Prices</a>
+      <a href="#contactFooter" class="px-[calc(14*var(--u))] py-[calc(7*var(--u))] rounded-full hover:text-brass-hi transition">Contact</a>
+    </nav>
+
+    <a
+      id="navBookPill"
+      href="#booking"
+      class="nav-book-pill js-open-booking opacity-0 pointer-events-none inline-flex items-center gap-[calc(8*var(--u))] rounded-full border border-brass-hi/55 bg-black/25 backdrop-blur-md px-[calc(18*var(--u))] py-[calc(10*var(--u))] font-sans normal-case font-semibold text-[calc(13*var(--u))] max-md:text-[calc(11*var(--u))] max-md:px-[calc(12*var(--u))] max-md:py-[calc(8*var(--u))] text-bone hover:bg-brass hover:text-ink hover:border-brass transition-all duration-300"
+    >
+      <span>Book Now</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Scroll-Driven Walk-In -->
+    <section
+      id="heroTrack"
+      aria-label="Walk into Harlow & Sons"
+      class="relative bg-dark h-[calc(3.55*var(--vh))]"
+    >
+      <div
+        id="heroStage"
+        class="sticky top-0 w-full h-[var(--vh)] bg-dark overflow-hidden"
+      >
+        <img
+          id="heroPoster"
+          src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261216_083718_c8524a81-d2b0-4a54-85db-53b3a2b15cec.png&w=1344&q=85"
+          alt="Night street facade of Harlow & Sons barbershop"
+          decoding="async"
+          fetchpriority="high"
+          class="absolute inset-0 w-full h-full object-cover object-center z-[1] origin-center will-change-transform"
+        />
+
+        <canvas
+          id="heroCanvas"
+          class="absolute inset-0 w-full h-full block z-[2] origin-center will-change-transform"
+        ></canvas>
+
+        <!-- Seamless Two-Player Idle Loop at the Chair -->
+        <div
+          id="idleLayer"
+          aria-hidden="true"
+          class="idle-layer absolute inset-0 w-full h-full z-[3] opacity-0 pointer-events-none transition-opacity duration-[350ms]"
+        >
+          <video
+            id="idleVideoA"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261216_084449_c9b2a33a-5a71-44e2-b94c-ac8a12eb23c4.mp4"
+            muted
+            playsinline
+            preload="auto"
+            crossorigin="anonymous"
+            class="idle-video is-active absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-200 ease-linear"
+          ></video>
+          <video
+            id="idleVideoB"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261216_084449_c9b2a33a-5a71-44e2-b94c-ac8a12eb23c4.mp4"
+            muted
+            playsinline
+            preload="auto"
+            crossorigin="anonymous"
+            class="idle-video absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-200 ease-linear"
+          ></video>
+        </div>
+
+        <div
+          id="heroGradient"
+          aria-hidden="true"
+          class="hero-gradient absolute inset-x-0 bottom-0 h-[46%] z-[4] opacity-0 pointer-events-none transition-opacity duration-[600ms] bg-gradient-to-t from-[rgba(10,12,18,0.78)] to-transparent"
+        ></div>
+
+        <!-- Scroll Cue -->
+        <div
+          id="scrollCue"
+          class="absolute left-1/2 -translate-x-1/2 z-[5] flex flex-col items-center text-bone pointer-events-none text-center gap-[calc(10*var(--u))] bottom-[calc(34*var(--u))] max-md:bottom-[calc(30*var(--u))]"
+        >
+          <span class="font-wide anim-rise-2 font-bold leading-none tracking-[0.06em] whitespace-nowrap text-[calc(16*var(--u))] max-md:text-[calc(14*var(--u))]">
+            SCROLL TO STEP INSIDE
+          </span>
+          <svg
+            viewBox="0 0 28 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="anim-chevron w-[calc(28*var(--u))] h-[calc(14*var(--u))]"
+          >
+            <path
+              d="M2 2L14 12L26 2"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <!-- Chair Payoff (Luxury Editorial Left Panel + Bottom Bar) -->
+        <div
+          id="heroPayoff"
+          aria-hidden="true"
+          class="payoff absolute inset-x-0 bottom-0 z-[6] px-[calc(38*var(--u))] pb-[calc(24*var(--u))] max-md:px-[calc(16*var(--u))] max-md:pb-[calc(16*var(--u))] pointer-events-none flex flex-col gap-[calc(20*var(--u))]"
+        >
+          <div class="w-[calc(540*var(--u))] max-md:w-full flex flex-col items-start gap-[calc(18*var(--u))] max-md:gap-[calc(12*var(--u))]">
+            <div class="payoff-line flex flex-col items-start gap-[calc(8*var(--u))]">
+              <div class="flex items-center gap-[calc(10*var(--u))] font-mono text-[calc(10.5*var(--u))] max-md:text-[calc(9*var(--u))] tracking-[0.22em] uppercase text-brass-hi">
+                <span class="w-[calc(26*var(--u))] h-px bg-brass-hi/60"></span>
+                <span>Welcome to our barbershop</span>
+                <span class="w-[calc(26*var(--u))] h-px bg-brass-hi/60"></span>
+              </div>
+              <p class="font-sans font-extrabold leading-[0.95] tracking-[-0.02em] text-bone text-left drop-shadow-[0_6px_24px_rgba(0,0,0,0.6)] text-[calc(60*var(--u))] max-md:text-[calc(38*var(--u))]">
+                Your chair is <span class="block font-serif italic font-normal text-brass-hi">ready.</span>
+              </p>
+              <p class="font-sans text-[calc(16*var(--u))] max-md:text-[calc(13*var(--u))] text-bone/80">
+                Look sharp. Feel confident.
+              </p>
+            </div>
+
+            <!-- 3 Feature Badges -->
+            <div class="flex flex-wrap items-center gap-[calc(20*var(--u))] max-md:gap-[calc(12*var(--u))] py-[calc(4*var(--u))]">
+              <div class="flex items-center gap-[calc(10*var(--u))]">
+                <span class="w-[calc(34*var(--u))] h-[calc(34*var(--u))] rounded-full border border-brass-hi/50 bg-brass/10 flex items-center justify-center text-brass-hi text-[calc(14*var(--u))]">✂</span>
+                <span class="text-[calc(11.5*var(--u))] leading-tight text-bone/90">Professional<br/>Barbers</span>
+              </div>
+              <span class="h-[calc(24*var(--u))] w-px bg-white/15 max-md:hidden"></span>
+              <div class="flex items-center gap-[calc(10*var(--u))]">
+                <span class="w-[calc(34*var(--u))] h-[calc(34*var(--u))] rounded-full border border-brass-hi/50 bg-brass/10 flex items-center justify-center text-brass-hi text-[calc(14*var(--u))]">◈</span>
+                <span class="text-[calc(11.5*var(--u))] leading-tight text-bone/90">Premium<br/>Service</span>
+              </div>
+              <span class="h-[calc(24*var(--u))] w-px bg-white/15 max-md:hidden"></span>
+              <div class="flex items-center gap-[calc(10*var(--u))]">
+                <span class="w-[calc(34*var(--u))] h-[calc(34*var(--u))] rounded-full border border-brass-hi/50 bg-brass/10 flex items-center justify-center text-brass-hi text-[calc(14*var(--u))]">★</span>
+                <span class="text-[calc(11.5*var(--u))] leading-tight text-bone/90">Modern<br/>Style</span>
+              </div>
+            </div>
+
+            <!-- Glassmorphic Book Your Appointment Card -->
+            <div class="payoff-actions glass-card w-full rounded-[calc(14*var(--u))] p-[calc(20*var(--u))] max-md:p-[calc(14*var(--u))] space-y-[calc(14*var(--u))]">
+              <div class="flex items-center justify-between gap-[calc(14*var(--u))]">
+                <div class="flex items-center gap-[calc(14*var(--u))]">
+                  <span class="w-[calc(40*var(--u))] h-[calc(40*var(--u))] rounded-[calc(8*var(--u))] border border-brass-hi/35 bg-brass/10 flex items-center justify-center text-brass-hi shrink-0">
+                    <svg class="w-[calc(20*var(--u))] h-[calc(20*var(--u))]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 class="font-sans font-bold text-[calc(16*var(--u))] max-md:text-[calc(14*var(--u))] text-bone">Book Your Appointment</h3>
+                    <p class="text-[calc(12*var(--u))] max-md:text-[calc(11*var(--u))] text-bone/65">Choose a date and get ready for the best experience.</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Book appointment"
+                  class="js-open-booking w-[calc(38*var(--u))] h-[calc(38*var(--u))] rounded-full bg-gradient-to-b from-brass-hi to-brass text-ink flex items-center justify-center font-bold text-[calc(16*var(--u))] shrink-0 shadow-[0_6px_18px_rgba(184,137,58,0.45)] hover:scale-105 transition-transform cursor-pointer"
+                >
+                  →
+                </button>
+              </div>
+
+              <div class="border-t border-white/15 pt-[calc(12*var(--u))] grid grid-cols-3 gap-[calc(10*var(--u))] max-md:grid-cols-1 max-md:gap-[calc(8*var(--u))] text-[calc(11.5*var(--u))]">
+                <div class="flex items-center gap-[calc(8*var(--u))]">
+                  <span class="text-brass-hi">◷</span>
+                  <div>
+                    <div class="text-bone font-medium">Open Daily</div>
+                    <div class="text-bone/60 text-[calc(10.5*var(--u))]">9:00 AM – 8:00 PM</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-[calc(8*var(--u))] border-l border-white/15 pl-[calc(10*var(--u))] max-md:border-l-0 max-md:pl-0">
+                  <span class="text-brass-hi">◉</span>
+                  <div>
+                    <div class="text-bone font-medium">Our Location</div>
+                    <div class="text-bone/60 text-[calc(10.5*var(--u))] truncate" id="heroCardAddress">Casablanca, Morocco</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-[calc(8*var(--u))] border-l border-white/15 pl-[calc(10*var(--u))] max-md:border-l-0 max-md:pl-0">
+                  <span class="text-brass-hi">☏</span>
+                  <div>
+                    <div class="text-bone font-medium">Call Us</div>
+                    <div class="text-bone/60 text-[calc(10.5*var(--u))]" id="heroCardPhone">+212 5 22 98 76 54</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Bar: Scroll Down + Social Icons -->
+          <div class="flex items-center justify-between w-full max-md:hidden">
+            <a href="#story" class="js-scroll-story flex items-center gap-[calc(10*var(--u))] text-bone/75 hover:text-brass-hi transition">
+              <span class="w-[calc(18*var(--u))] h-[calc(28*var(--u))] rounded-full border border-brass-hi/55 flex items-start justify-center p-[calc(4*var(--u))]">
+                <span class="w-[2px] h-[calc(6*var(--u))] bg-brass-hi rounded-full animate-bounce"></span>
+              </span>
+              <span class="font-sans text-[calc(12*var(--u))] tracking-wide">Scroll Down</span>
+            </a>
+
+            <div class="flex items-center gap-[calc(10*var(--u))]">
+              <a href="#prices" class="js-scroll-prices px-[calc(14*var(--u))] py-[calc(7*var(--u))] rounded-full border border-white/20 bg-black/30 backdrop-blur text-[calc(11*var(--u))] font-mono uppercase tracking-wider text-bone/85 hover:border-brass-hi hover:text-brass-hi transition">See Prices</a>
+              <a href="#story" class="js-scroll-story px-[calc(14*var(--u))] py-[calc(7*var(--u))] rounded-full border border-white/20 bg-black/30 backdrop-blur text-[calc(11*var(--u))] font-mono uppercase tracking-wider text-bone/85 hover:border-brass-hi hover:text-brass-hi transition">Our Story</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Bone-Coloured Sheet -->
+    <div id="sheet" class="relative z-10 mt-[calc(-1*var(--vh))] bg-bone text-ink">
+      <!-- Our Story -->
+      <section
+        id="story"
+        class="grid items-start grid-cols-[calc(560*var(--u))_1fr] gap-[calc(96*var(--u))] pt-[calc(150*var(--u))] pr-[calc(34*var(--u))] pl-[calc(66*var(--u))] max-lg:grid-cols-2 max-lg:gap-[calc(56*var(--u))] max-lg:pt-[calc(170*var(--u))] max-md:grid-cols-1 max-md:gap-[calc(44*var(--u))] max-md:pt-[calc(110*var(--u))] max-md:px-[calc(20*var(--u))]"
+      >
+        <div>
+          <p class="js-reveal font-serif italic font-normal leading-[1.1] text-ink text-[calc(32*var(--u))] max-md:text-[calc(28*var(--u))]">
+            Our story
+          </p>
+          <h1 class="js-reveal [transition-delay:80ms] font-wide font-black leading-[0.9] tracking-[-0.01em] text-ink my-[calc(40*var(--u))] mb-[calc(36*var(--u))] text-[calc(86*var(--u))] max-lg:text-[calc(74*var(--u))] max-md:text-[calc(52*var(--u))]">
+            <span class="block">20 years,</span>
+            <span class="block">set in</span>
+            <span class="block">brass.</span>
+          </h1>
+          <p class="js-reveal [transition-delay:160ms] leading-[1.5] text-body max-w-[calc(500*var(--u))] text-[calc(19*var(--u))] max-md:text-[calc(17*var(--u))] max-md:max-w-none">
+            Since 2004, Harlow &amp; Sons has been a home for classic barbering — sharp cuts,
+            closer shaves and unwavering attention to detail. Built on craft, community and
+            modern tradition, we keep things simple: great service, properly done.
+          </p>
+        </div>
+
+        <div>
+          <div
+            id="storyCard"
+            class="relative w-full aspect-[1532/1248] overflow-hidden bg-dark"
+          >
+            <img
+              src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261216_071326_00ec99b9-b53f-4f94-a50b-c5d0f9f9551e.png&w=1120&q=85"
+              alt="Barber preparing a straight razor"
+              loading="lazy"
+              class="absolute inset-0 w-full h-full object-cover z-[1]"
+            />
+            <video
+              id="storyVideoA"
+              src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261216_071431_af41ba8e-788d-4ad6-a33a-8429b27a69e9.mp4"
+              muted
+              playsinline
+              preload="auto"
+              crossorigin="anonymous"
+              class="story-video is-active absolute top-0 left-[-4.308%] w-[108.616%] max-w-none h-full object-cover z-[2] opacity-0 transition-opacity duration-200 ease-linear"
+            ></video>
+            <video
+              id="storyVideoB"
+              src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261216_071431_af41ba8e-788d-4ad6-a33a-8429b27a69e9.mp4"
+              muted
+              playsinline
+              preload="auto"
+              crossorigin="anonymous"
+              class="story-video absolute top-0 left-[-4.308%] w-[108.616%] max-w-none h-full object-cover z-[2] opacity-0 transition-opacity duration-200 ease-linear"
+            ></video>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section
+        id="services"
+        aria-label="Services"
+        class="pt-[calc(72*var(--u))] px-[calc(29*var(--u))] max-lg:pt-[calc(90*var(--u))] max-md:pt-[calc(72*var(--u))] max-md:px-[calc(20*var(--u))]"
+      >
+        <div class="grid grid-cols-4 gap-[calc(10*var(--u))] max-lg:grid-cols-2 max-lg:gap-x-[calc(16*var(--u))] max-lg:gap-y-[calc(30*var(--u))] max-md:gap-x-[calc(10*var(--u))] max-md:gap-y-[calc(24*var(--u))]">
+          <div class="service-slot" data-index="0">
+            <article class="service-card will-change-transform">
+              <div class="w-full aspect-[268/318] overflow-hidden bg-[#d8d3c9]">
+                <div class="service-photo w-full aspect-[4/5]" style="--bg-x: 0%; --bg-y: 0%;"></div>
+              </div>
+              <h2 class="font-wide font-black leading-[1.05] text-ink mt-[calc(24*var(--u))] text-[calc(22*var(--u))] max-lg:text-[calc(28*var(--u))] max-md:text-[calc(15*var(--u))]">
+                SLICK BACK
+              </h2>
+              <p class="leading-[1.4] text-caption mt-[calc(6*var(--u))] text-[calc(15*var(--u))] max-lg:text-[calc(18*var(--u))] max-md:text-[calc(13.5*var(--u))]">
+                A clean, timeless finish.
+              </p>
+              <button
+                type="button"
+                data-service="SLICK BACK"
+                class="js-open-booking mt-[calc(14*var(--u))] font-wide inline-flex items-center justify-center font-bold leading-none tracking-[0.06em] text-[calc(11*var(--u))] max-md:text-[calc(10.5*var(--u))] py-[calc(11*var(--u))] px-[calc(18*var(--u))] bg-ink text-bone hover:bg-brass hover:text-ink transition-colors duration-300 cursor-pointer"
+              >
+                BOOK NOW
+              </button>
+            </article>
+          </div>
+
+          <div class="service-slot" data-index="1">
+            <article class="service-card will-change-transform">
+              <div class="w-full aspect-[268/318] overflow-hidden bg-[#d8d3c9]">
+                <img
+                  src="images/BUZZ CUT.webp"
+                  alt="BUZZ CUT"
+                  class="service-photo w-full h-full object-cover object-center"
+                />
+              </div>
+              <h2 class="font-wide font-black leading-[1.05] text-ink mt-[calc(24*var(--u))] text-[calc(22*var(--u))] max-lg:text-[calc(28*var(--u))] max-md:text-[calc(15*var(--u))]">
+                BUZZ CUT
+              </h2>
+              <p class="leading-[1.4] text-caption mt-[calc(6*var(--u))] text-[calc(15*var(--u))] max-lg:text-[calc(18*var(--u))] max-md:text-[calc(13.5*var(--u))]">
+                A low-maintenance classic.
+              </p>
+              <button
+                type="button"
+                data-service="BUZZ CUT"
+                class="js-open-booking mt-[calc(14*var(--u))] font-wide inline-flex items-center justify-center font-bold leading-none tracking-[0.06em] text-[calc(11*var(--u))] max-md:text-[calc(10.5*var(--u))] py-[calc(11*var(--u))] px-[calc(18*var(--u))] bg-ink text-bone hover:bg-brass hover:text-ink transition-colors duration-300 cursor-pointer"
+              >
+                BOOK NOW
+              </button>
+            </article>
+          </div>
+
+          <div class="service-slot" data-index="2">
+            <article class="service-card will-change-transform">
+              <div class="w-full aspect-[268/318] overflow-hidden bg-[#d8d3c9]">
+                <img
+                  src="images/Curly Mullet.webp"
+                  alt="CURLY Mullet"
+                  class="service-photo w-full h-full object-cover object-center"
+                />
+              </div>
+              <h2 class="font-wide font-black leading-[1.05] text-ink mt-[calc(24*var(--u))] text-[calc(22*var(--u))] max-lg:text-[calc(28*var(--u))] max-md:text-[calc(15*var(--u))]">
+                MODERN MULLET
+              </h2>
+              <p class="leading-[1.4] text-caption mt-[calc(6*var(--u))] text-[calc(15*var(--u))] max-lg:text-[calc(18*var(--u))] max-md:text-[calc(13.5*var(--u))]">
+                Texture and shape, with attitude.
+              </p>
+              <button
+                type="button"
+                data-service="MODERN MULLET"
+                class="js-open-booking mt-[calc(14*var(--u))] font-wide inline-flex items-center justify-center font-bold leading-none tracking-[0.06em] text-[calc(11*var(--u))] max-md:text-[calc(10.5*var(--u))] py-[calc(11*var(--u))] px-[calc(18*var(--u))] bg-ink text-bone hover:bg-brass hover:text-ink transition-colors duration-300 cursor-pointer"
+              >
+                BOOK NOW
+              </button>
+            </article>
+          </div>
+
+          <div class="service-slot" data-index="3">
+            <article class="service-card will-change-transform">
+              <div class="w-full aspect-[268/318] overflow-hidden bg-[#d8d3c9]">
+                <img
+                  src="images/CURLY TOP.webp"
+                  alt="CURLY TOP"
+                  class="service-photo w-full h-full object-cover object-center"
+                />
+              </div>
+              <h2 class="font-wide font-black leading-[1.05] text-ink mt-[calc(24*var(--u))] text-[calc(22*var(--u))] max-lg:text-[calc(28*var(--u))] max-md:text-[calc(15*var(--u))]">
+                CURLY TOP
+              </h2>
+              <p class="leading-[1.4] text-caption mt-[calc(6*var(--u))] text-[calc(15*var(--u))] max-lg:text-[calc(18*var(--u))] max-md:text-[calc(13.5*var(--u))]">
+                Natural volume, defined and controlled.
+              </p>
+              <button
+                type="button"
+                data-service="CURLY TOP"
+                class="js-open-booking mt-[calc(14*var(--u))] font-wide inline-flex items-center justify-center font-bold leading-none tracking-[0.06em] text-[calc(11*var(--u))] max-md:text-[calc(10.5*var(--u))] py-[calc(11*var(--u))] px-[calc(18*var(--u))] bg-ink text-bone hover:bg-brass hover:text-ink transition-colors duration-300 cursor-pointer"
+              >
+                BOOK NOW
+              </button>
+            </article>
+          </div>
+
+          <div class="service-slot" data-index="4">
+            <article class="service-card will-change-transform">
+              <div class="w-full aspect-[268/318] overflow-hidden bg-[#d8d3c9]">
+                <!-- Replace src with your own image path (e.g. images/my-cut.jpg) -->
+                <img
+                  src="images/40 Boys Line Up Ideas.webp"
+                  alt="Slick Back"
+                  class="service-photo w-full h-full object-cover object-center"
+                />
+              </div>
+              <h2 class="font-wide font-black leading-[1.05] text-ink mt-[calc(24*var(--u))] text-[calc(22*var(--u))] max-lg:text-[calc(28*var(--u))] max-md:text-[calc(15*var(--u))]">
+                SLICK BACK
+              </h2>
+              <p class="leading-[1.4] text-caption mt-[calc(6*var(--u))] text-[calc(15*var(--u))] max-lg:text-[calc(18*var(--u))] max-md:text-[calc(13.5*var(--u))]">
+                A clean, timeless finish.
+              </p>
+              <button
+                type="button"
+                data-service="SLICK BACK"
+                class="js-open-booking mt-[calc(14*var(--u))] font-wide inline-flex items-center justify-center font-bold leading-none tracking-[0.06em] text-[calc(11*var(--u))] max-md:text-[calc(10.5*var(--u))] py-[calc(11*var(--u))] px-[calc(18*var(--u))] bg-ink text-bone hover:bg-brass hover:text-ink transition-colors duration-300 cursor-pointer"
+              >
+                BOOK NOW
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Price List (Pinned while receipts print) -->
+      <section id="prices" class="relative h-[calc(1.75*var(--vh))] max-md:h-auto">
+        <div class="sticky top-0 pt-[calc(118*var(--u))] px-[calc(44*var(--u))] max-lg:pt-[calc(150*var(--u))] max-md:static max-md:pt-[calc(100*var(--u))] max-md:px-[calc(20*var(--u))]">
+          <div class="flex items-center justify-between gap-[calc(24*var(--u))] max-md:flex-col max-md:items-start max-md:gap-[calc(20*var(--u))]">
+            <h2 class="js-reveal font-wide font-black leading-none text-ink whitespace-nowrap text-[calc(66*var(--u))] max-lg:text-[calc(54*var(--u))] max-md:text-[calc(40*var(--u))] max-md:whitespace-normal">
+              SEE OUR PRICE LIST.
+            </h2>
+          </div>
+
+          <div class="mt-[calc(44*var(--u))] grid grid-cols-3 gap-[calc(24*var(--u))] justify-items-center max-md:grid-cols-1 max-md:gap-[calc(40*var(--u))]">
+            <!-- Left Calculator -->
+            <div class="calc-column flex flex-col items-stretch w-[calc(326*var(--u))] max-lg:w-[calc(278*var(--u))] max-md:w-[calc(320*var(--u))]" data-offset="0">
+              <div class="relative z-[2] bg-gradient-to-b from-[#22252c] to-[#121419] rounded-t-[calc(12*var(--u))] rounded-b-[calc(7*var(--u))] p-[calc(12*var(--u))] shadow-[0_calc(14*var(--u))_calc(28*var(--u))_rgba(15,20,30,0.22),inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <div class="calc-lcd h-[calc(40*var(--u))] bg-gradient-to-b from-[#C3C8B6] to-[#AEB4A0] rounded-[calc(4*var(--u))] shadow-[inset_0_2px_5px_rgba(20,24,33,0.28),0_1px_0_rgba(255,255,255,0.06)] flex items-center justify-end px-[calc(10*var(--u))] font-mono font-medium text-[calc(21*var(--u))] text-[#1c221b] tracking-[0.02em]" aria-live="off">$0.00</div>
+                <div class="mt-[calc(10*var(--u))] grid grid-cols-[repeat(4,1fr)_1.45fr] grid-rows-[repeat(3,calc(22*var(--u)))] gap-[calc(5*var(--u))]" aria-hidden="true">
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">7</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">8</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">9</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">C</span>
+                  <span class="col-start-5 row-start-1 row-end-4 flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-archivo font-semibold text-[calc(11*var(--u))] tracking-[0.04em] text-ink select-none">TOTAL</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">4</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">5</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">6</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">+</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">1</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">2</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">3</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">=</span>
+                </div>
+                <div class="h-[calc(5*var(--u))] mt-[calc(10*var(--u))] mx-[calc(6*var(--u))] bg-[#090b0e] rounded-[calc(2*var(--u))] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)]"></div>
+              </div>
+              <div class="receipt-wrap relative z-[1] mt-[calc(-14*var(--u))] mx-[calc(14*var(--u))]">
+                <div class="receipt bg-paper text-ink font-mono font-normal text-[calc(13.5*var(--u))] leading-[1.45] py-[calc(30*var(--u))] px-[calc(16*var(--u))] shadow-[0_calc(8*var(--u))_calc(20*var(--u))_rgba(20,24,33,0.09)]">
+                  <div class="text-center font-medium text-[calc(15*var(--u))] tracking-[0.12em] leading-[1.2]">CLASSIC CUTS</div>
+                  <div class="text-center text-[calc(11.5*var(--u))] tracking-[0.14em] mt-[calc(3*var(--u))]">ESSENTIALS</div>
+                  <div class="border-t border-dashed border-[rgba(20,24,33,0.35)] my-[calc(12*var(--u))]"></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="45"><span>Haircut</span><span>$45</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="30"><span>Skin Fade</span><span>$30</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="20"><span>Beard Trim</span><span>$20</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="25"><span>Hot Towel Shave</span><span>$25</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="15"><span>Haircut + Beard</span><span>$15</span></div>
+                  <div class="border-t border-dashed border-[rgba(20,24,33,0.35)] my-[calc(12*var(--u))]"></div>
+                  <div class="receipt-total flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))] font-medium" data-total="135"><span>TOTAL</span><span>$135</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle Calculator -->
+            <div class="calc-column flex flex-col items-stretch w-[calc(326*var(--u))] max-lg:w-[calc(278*var(--u))] max-md:w-[calc(320*var(--u))]" data-offset="0.04">
+              <div class="relative z-[2] bg-gradient-to-b from-[#22252c] to-[#121419] rounded-t-[calc(12*var(--u))] rounded-b-[calc(7*var(--u))] p-[calc(12*var(--u))] shadow-[0_calc(14*var(--u))_calc(28*var(--u))_rgba(15,20,30,0.22),inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <div class="calc-lcd h-[calc(40*var(--u))] bg-gradient-to-b from-[#C3C8B6] to-[#AEB4A0] rounded-[calc(4*var(--u))] shadow-[inset_0_2px_5px_rgba(20,24,33,0.28),0_1px_0_rgba(255,255,255,0.06)] flex items-center justify-end px-[calc(10*var(--u))] font-mono font-medium text-[calc(21*var(--u))] text-[#1c221b] tracking-[0.02em]" aria-live="off">$0.00</div>
+                <div class="mt-[calc(10*var(--u))] grid grid-cols-[repeat(4,1fr)_1.45fr] grid-rows-[repeat(3,calc(22*var(--u)))] gap-[calc(5*var(--u))]" aria-hidden="true">
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">7</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">8</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">9</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">C</span>
+                  <span class="col-start-5 row-start-1 row-end-4 flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-archivo font-semibold text-[calc(11*var(--u))] tracking-[0.04em] text-ink select-none">TOTAL</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">4</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">5</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">6</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">+</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">1</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">2</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">3</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">=</span>
+                </div>
+                <div class="h-[calc(5*var(--u))] mt-[calc(10*var(--u))] mx-[calc(6*var(--u))] bg-[#090b0e] rounded-[calc(2*var(--u))] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)]"></div>
+              </div>
+              <div class="receipt-wrap relative z-[1] mt-[calc(-14*var(--u))] mx-[calc(14*var(--u))]">
+                <div class="receipt bg-paper text-ink font-mono font-normal text-[calc(13.5*var(--u))] leading-[1.45] py-[calc(30*var(--u))] px-[calc(16*var(--u))] shadow-[0_calc(8*var(--u))_calc(20*var(--u))_rgba(20,24,33,0.09)]">
+                  <div class="text-center font-medium text-[calc(15*var(--u))] tracking-[0.12em] leading-[1.2]">SIGNATURE</div>
+                  <div class="text-center text-[calc(11.5*var(--u))] tracking-[0.14em] mt-[calc(3*var(--u))]">MASTER BARBER</div>
+                  <div class="border-t border-dashed border-[rgba(20,24,33,0.35)] my-[calc(12*var(--u))]"></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="50"><span>Master Haircut</span><span>$50</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="35"><span>Zero Skin Fade</span><span>$35</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="20"><span>Beard Sculpting</span><span>$20</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="25"><span>Steam Razor Shave</span><span>$25</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="15"><span>Cut &amp; Beard Combo</span><span>$15</span></div>
+                  <div class="border-t border-dashed border-[rgba(20,24,33,0.35)] my-[calc(12*var(--u))]"></div>
+                  <div class="receipt-total flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))] font-medium" data-total="145"><span>TOTAL</span><span>$145</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Calculator -->
+            <div class="calc-column flex flex-col items-stretch w-[calc(326*var(--u))] max-lg:w-[calc(278*var(--u))] max-md:w-[calc(320*var(--u))]" data-offset="0.12">
+              <div class="relative z-[2] bg-gradient-to-b from-[#22252c] to-[#121419] rounded-t-[calc(12*var(--u))] rounded-b-[calc(7*var(--u))] p-[calc(12*var(--u))] shadow-[0_calc(14*var(--u))_calc(28*var(--u))_rgba(15,20,30,0.22),inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <div class="calc-lcd h-[calc(40*var(--u))] bg-gradient-to-b from-[#C3C8B6] to-[#AEB4A0] rounded-[calc(4*var(--u))] shadow-[inset_0_2px_5px_rgba(20,24,33,0.28),0_1px_0_rgba(255,255,255,0.06)] flex items-center justify-end px-[calc(10*var(--u))] font-mono font-medium text-[calc(21*var(--u))] text-[#1c221b] tracking-[0.02em]" aria-live="off">$0.00</div>
+                <div class="mt-[calc(10*var(--u))] grid grid-cols-[repeat(4,1fr)_1.45fr] grid-rows-[repeat(3,calc(22*var(--u)))] gap-[calc(5*var(--u))]" aria-hidden="true">
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">7</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">8</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">9</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">C</span>
+                  <span class="col-start-5 row-start-1 row-end-4 flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-archivo font-semibold text-[calc(11*var(--u))] tracking-[0.04em] text-ink select-none">TOTAL</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">4</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">5</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">6</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">+</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">1</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">2</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">3</span>
+                  <span class="flex items-center justify-center bg-gradient-to-b from-[#F4F0E7] to-[#DDD7CA] rounded-[calc(3*var(--u))] shadow-[0_2px_0_#8d8778] font-mono font-medium text-[calc(13*var(--u))] text-ink select-none">=</span>
+                </div>
+                <div class="h-[calc(5*var(--u))] mt-[calc(10*var(--u))] mx-[calc(6*var(--u))] bg-[#090b0e] rounded-[calc(2*var(--u))] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)]"></div>
+              </div>
+              <div class="receipt-wrap relative z-[1] mt-[calc(-14*var(--u))] mx-[calc(14*var(--u))]">
+                <div class="receipt bg-paper text-ink font-mono font-normal text-[calc(13.5*var(--u))] leading-[1.45] py-[calc(30*var(--u))] px-[calc(16*var(--u))] shadow-[0_calc(8*var(--u))_calc(20*var(--u))_rgba(20,24,33,0.09)]">
+                  <div class="text-center font-medium text-[calc(15*var(--u))] tracking-[0.12em] leading-[1.2]">VIP GROOMING</div>
+                  <div class="text-center text-[calc(11.5*var(--u))] tracking-[0.14em] mt-[calc(3*var(--u))]">FULL RITUAL</div>
+                  <div class="border-t border-dashed border-[rgba(20,24,33,0.35)] my-[calc(12*var(--u))]"></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="55"><span>Executive Cut</span><span>$55</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="40"><span>Taper &amp; Design</span><span>$40</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="25"><span>Deluxe Beard Spa</span><span>$25</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="30"><span>Royal Hot Shave</span><span>$30</span></div>
+                  <div class="receipt-line flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))]" data-price="15"><span>Facial &amp; Espresso</span><span>$15</span></div>
+                  <div class="border-t border-dashed border-[rgba(20,24,33,0.35)] my-[calc(12*var(--u))]"></div>
+                  <div class="receipt-total flex justify-between items-baseline gap-[calc(8*var(--u))] py-[calc(2*var(--u))] font-medium" data-total="165"><span>TOTAL</span><span>$165</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meet Our Barbers (Controlled by Admin Panel) -->
+      <section
+        id="barbersSection"
+        class="pt-[calc(90*var(--u))] px-[calc(44*var(--u))] max-md:pt-[calc(72*var(--u))] max-md:px-[calc(20*var(--u))]"
+      >
+        <div class="flex items-end justify-between gap-[calc(20*var(--u))] border-b border-ink/15 pb-[calc(20*var(--u))]">
+          <div>
+            <p class="font-serif italic text-ink text-[calc(28*var(--u))] max-md:text-[calc(22*var(--u))]">Master craft</p>
+            <h2 class="font-wide font-black leading-none text-ink text-[calc(54*var(--u))] max-lg:text-[calc(44*var(--u))] max-md:text-[calc(34*var(--u))] mt-[calc(8*var(--u))]">
+              OUR BARBERS.
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="js-open-booking font-wide font-bold text-[calc(12*var(--u))] tracking-[0.08em] px-[calc(20*var(--u))] py-[calc(14*var(--u))] bg-ink text-bone hover:bg-mid transition cursor-pointer"
+          >
+            RESERVE A CHAIR
+          </button>
+        </div>
+
+        <div id="barbersPublicGrid" class="mt-[calc(36*var(--u))] grid grid-cols-3 gap-[calc(24*var(--u))] max-lg:grid-cols-2 max-md:grid-cols-1"></div>
+      </section>
+
+      <!-- Client Reviews (Controlled by Admin Panel) -->
+      <section
+        id="reviewsSection"
+        class="pt-[calc(100*var(--u))] px-[calc(44*var(--u))] max-md:pt-[calc(72*var(--u))] max-md:px-[calc(20*var(--u))]"
+      >
+        <div class="grid grid-cols-[1fr_calc(420*var(--u))] gap-[calc(48*var(--u))] items-start max-lg:grid-cols-1">
+          <div>
+            <p class="font-serif italic text-ink text-[calc(28*var(--u))] max-md:text-[calc(22*var(--u))]">Word of mouth</p>
+            <h2 class="font-wide font-black leading-none text-ink text-[calc(54*var(--u))] max-lg:text-[calc(44*var(--u))] max-md:text-[calc(34*var(--u))] mt-[calc(8*var(--u))]">
+              CLIENT REVIEWS.
+            </h2>
+            <div id="reviewsPublicGrid" class="mt-[calc(32*var(--u))] space-y-[calc(16*var(--u))]"></div>
+          </div>
+
+          <!-- Leave a Review Form -->
+          <form id="publicReviewForm" class="bg-paper border border-ink/10 p-[calc(28*var(--u))] max-md:p-[calc(20*var(--u))] shadow-[0_8px_24px_rgba(20,24,33,0.06)] space-y-[calc(14*var(--u))]">
+            <h3 class="font-wide font-black text-[calc(18*var(--u))] max-md:text-[calc(16*var(--u))] text-ink">
+              LEAVE A REVIEW
+            </h3>
+            <input
+              id="revName"
+              type="text"
+              required
+              placeholder="Your name"
+              class="w-full bg-bone border border-ink/20 px-[calc(12*var(--u))] py-[calc(10*var(--u))] text-[calc(14*var(--u))] max-md:text-[calc(13*var(--u))] text-ink focus:outline-none focus:border-brass"
+            />
+            <select
+              id="revRating"
+              class="w-full bg-bone border border-ink/20 px-[calc(12*var(--u))] py-[calc(10*var(--u))] text-[calc(14*var(--u))] max-md:text-[calc(13*var(--u))] text-ink focus:outline-none focus:border-brass"
+            >
+              <option value="5">★★★★★ — 5 / 5</option>
+              <option value="4">★★★★☆ — 4 / 5</option>
+              <option value="3">★★★☆☆ — 3 / 5</option>
+            </select>
+            <textarea
+              id="revComment"
+              rows="3"
+              required
+              placeholder="Share your experience..."
+              class="w-full bg-bone border border-ink/20 px-[calc(12*var(--u))] py-[calc(10*var(--u))] text-[calc(14*var(--u))] max-md:text-[calc(13*var(--u))] text-ink focus:outline-none focus:border-brass"
+            ></textarea>
+            <button
+              type="submit"
+              class="w-full font-wide font-bold text-[calc(12*var(--u))] tracking-[0.08em] py-[calc(14*var(--u))] bg-ink text-bone hover:bg-mid transition cursor-pointer"
+            >
+              SUBMIT REVIEW
+            </button>
+            <p id="revSuccess" class="hidden font-mono text-[calc(12*var(--u))] text-brass">Thank you! Review published.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Luxury Glass Footer (Controlled by Admin Panel) -->
+      <footer
+        id="contactFooter"
+        class="relative mt-[calc(110*var(--u))] bg-[#050609] text-bone px-[calc(115*var(--u))] pt-[calc(52*var(--u))] pb-[calc(24*var(--u))] max-lg:px-[calc(32*var(--u))] max-md:mt-[calc(80*var(--u))] max-md:px-[calc(16*var(--u))] max-md:pt-[calc(36*var(--u))] overflow-hidden"
+      >
+        <!-- Atmospheric Background (Barber pole left, chair right) -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 opacity-90 bg-cover bg-center"
+          style="background-image: url('images/footer-bg.jpg');"
+        ></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050609]/65 via-transparent to-[#050609]/95"></div>
+
+        <!-- Central Glass Panel -->
+        <div class="relative z-10 max-w-[1140px] mx-auto rounded-2xl border border-brass-hi/35 bg-[#090b10]/82 backdrop-blur-xl px-[calc(42*var(--u))] py-[calc(36*var(--u))] max-md:p-[calc(22*var(--u))] shadow-[0_28px_85px_rgba(0,0,0,0.92),0_0_50px_rgba(184,137,58,0.14)]">
+          <!-- Top & Bottom Gold Edge Glows -->
+          <div aria-hidden="true" class="pointer-events-none absolute -top-px left-1/4 w-56 h-[2px] bg-gradient-to-r from-transparent via-brass-hi to-transparent"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute -bottom-px right-1/4 w-56 h-[2px] bg-gradient-to-r from-transparent via-brass-hi to-transparent"></div>
+
+          <div class="grid grid-cols-[1fr_1.15fr_1fr] gap-[calc(40*var(--u))] max-lg:grid-cols-1 max-lg:gap-[calc(28*var(--u))]">
+            <!-- Left: Brand & Socials -->
+            <div class="flex flex-col items-center text-center justify-between gap-[calc(14*var(--u))]">
+              <div class="flex flex-col items-center">
+                <svg class="w-[calc(48*var(--u))] h-[calc(48*var(--u))] max-md:w-12 max-md:h-12 text-brass-hi mb-[calc(6*var(--u))] drop-shadow-[0_2px_12px_rgba(210,166,90,0.35)]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 14l4-6 6 4 6-4 4 6H22z" fill="currentColor" />
+                  <circle cx="22" cy="48" r="5" />
+                  <circle cx="42" cy="48" r="5" />
+                  <line x1="25" y1="44" x2="43" y2="20" />
+                  <line x1="39" y1="44" x2="21" y2="20" />
+                </svg>
+                <div id="footerBrandWrap" class="font-serif tracking-[0.14em] text-[calc(24*var(--u))] max-md:text-xl text-brass-hi leading-none uppercase">
+                  HARLOW &amp; SONS
+                </div>
+                <div class="flex items-center gap-2 mt-[calc(6*var(--u))]">
+                  <span class="w-7 h-px bg-brass-hi/45"></span>
+                  <span class="font-mono text-[calc(9*var(--u))] max-md:text-[10px] tracking-[0.26em] text-bone/80 uppercase">Premium Style</span>
+                  <span class="w-7 h-px bg-brass-hi/45"></span>
+                </div>
+                <p class="font-serif italic text-[calc(19*var(--u))] max-md:text-lg text-bone mt-[calc(14*var(--u))]">
+                  Look sharp. <span class="text-brass-hi">Feel confident.</span>
+                </p>
+                <p class="text-[calc(12*var(--u))] max-md:text-xs text-bone/60 leading-relaxed max-w-[calc(270*var(--u))] mt-[calc(8*var(--u))]">
+                  Your style, our passion. Premium barber services for a better you.
+                </p>
+              </div>
+
+              <div id="socialPublicLinks" class="flex items-center justify-center gap-3 pt-1"></div>
+            </div>
+
+            <!-- Middle: Working Hours -->
+            <div class="flex flex-col justify-start gap-[calc(16*var(--u))] border-l border-white/10 pl-[calc(34*var(--u))] max-lg:border-l-0 max-lg:border-t max-lg:pl-0 max-lg:pt-[calc(24*var(--u))]">
+              <div class="space-y-[calc(12*var(--u))]">
+                <div class="flex items-center gap-[calc(10*var(--u))]">
+                  <span class="w-[calc(30*var(--u))] h-[calc(30*var(--u))] max-md:w-8 max-md:h-8 rounded-full border border-brass-hi/55 bg-brass/10 flex items-center justify-center text-brass-hi text-sm">◷</span>
+                  <h3 class="font-sans font-bold text-[calc(18*var(--u))] max-md:text-lg text-bone">
+                    Working <span class="text-brass-hi">Hours</span>
+                  </h3>
+                </div>
+                <div id="hoursPublicList" class="space-y-[calc(6*var(--u))] font-sans text-[calc(12.5*var(--u))] max-md:text-xs text-bone/85"></div>
+              </div>
+            </div>
+
+            <!-- Right: Follow & Book -->
+            <div class="flex flex-col justify-between gap-[calc(14*var(--u))] border-l border-white/10 pl-[calc(34*var(--u))] max-lg:border-l-0 max-lg:border-t max-lg:pl-0 max-lg:pt-[calc(24*var(--u))]">
+              <div class="space-y-[calc(12*var(--u))]">
+                <div class="flex items-center gap-[calc(10*var(--u))]">
+                  <span class="w-[calc(30*var(--u))] h-[calc(30*var(--u))] max-md:w-8 max-md:h-8 rounded-full border border-brass-hi/55 bg-brass/10 flex items-center justify-center text-brass-hi text-sm">◉</span>
+                  <h3 class="font-sans font-bold text-[calc(18*var(--u))] max-md:text-lg text-bone">
+                    Follow <span class="text-brass-hi">&amp; Book</span>
+                  </h3>
+                </div>
+                <p class="text-[calc(12*var(--u))] max-md:text-xs text-bone/60">
+                  Find us and book your next haircut easily.
+                </p>
+
+                <!-- 3 Quick Action Tiles -->
+                <div class="grid grid-cols-3 gap-[calc(10*var(--u))]">
+                  <a
+                    id="footerMapsLink"
+                    href="https://maps.google.com/?q=Casablanca"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-brass-hi/35 bg-[#12151e]/85 py-[calc(14*var(--u))] px-[calc(8*var(--u))] max-md:p-3 text-center hover:border-brass-hi hover:bg-brass/10 transition"
+                  >
+                    <svg class="w-4 h-4 text-brass-hi" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <span class="text-[calc(10.5*var(--u))] max-md:text-[11px] text-bone/85 font-medium">Our Location</span>
+                  </a>
+                  <a
+                    id="footerCallLink"
+                    href="tel:+212522987654"
+                    class="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-brass-hi/35 bg-[#12151e]/85 py-[calc(14*var(--u))] px-[calc(8*var(--u))] max-md:p-3 text-center hover:border-brass-hi hover:bg-brass/10 transition"
+                  >
+                    <svg class="w-4 h-4 text-brass-hi" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+                    <span class="text-[calc(10.5*var(--u))] max-md:text-[11px] text-bone/85 font-medium">Call Us</span>
+                  </a>
+                  <a
+                    id="footerEmailLink"
+                    href="mailto:booking@harlowandsons.ma"
+                    class="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-brass-hi/35 bg-[#12151e]/85 py-[calc(14*var(--u))] px-[calc(8*var(--u))] max-md:p-3 text-center hover:border-brass-hi hover:bg-brass/10 transition"
+                  >
+                    <svg class="w-4 h-4 text-brass-hi" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <span class="text-[calc(10.5*var(--u))] max-md:text-[11px] text-bone/85 font-medium">Email Us</span>
+                  </a>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="js-open-booking w-full py-[calc(14*var(--u))] max-md:py-3.5 rounded-xl bg-gradient-to-r from-[#b88635] via-[#e3b96b] to-[#b88635] text-ink font-sans font-bold text-[calc(13.5*var(--u))] max-md:text-sm tracking-wide shadow-[0_10px_30px_rgba(210,166,90,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] hover:brightness-110 transition flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>◫</span>
+                <span>Book Appointment</span>
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Gold Line & Copyright Bar -->
+        <div class="relative z-10 mt-[calc(26*var(--u))]">
+          <div class="w-full h-px bg-gradient-to-r from-transparent via-brass-hi/55 to-transparent mb-[calc(18*var(--u))]"></div>
+          <div class="flex flex-wrap items-center justify-center gap-4 text-[calc(12*var(--u))] max-md:text-xs text-bone/60">
+            <div class="mx-auto flex flex-wrap items-center justify-center gap-3">
+              <span>© 2026 JNE4YNE. All rights reserved.</span>
+              <span class="text-white/20">|</span>
+              <span>Designed with <span class="text-brass-hi">♥</span> by <span class="text-brass-hi">JNE4YNE</span></span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Luxury Split-Panel Booking Modal -->
+  <div
+    id="bookingModal"
+    aria-hidden="true"
+    class="fixed inset-0 z-[120] bg-black/85 backdrop-blur-xl hidden items-center justify-center p-4 overflow-y-auto"
+  >
+    <div class="w-full max-w-[940px] rounded-2xl border border-brass-hi/55 bg-[#08090d] text-bone shadow-[0_0_65px_rgba(210,166,90,0.22),0_32px_90px_rgba(0,0,0,0.92)] overflow-hidden grid grid-cols-1 md:grid-cols-[37%_1fr] relative">
+      <!-- Subtle Gold Edge Highlights -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-px left-10 w-36 h-[2px] bg-gradient-to-r from-transparent via-brass-hi to-transparent"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-px left-12 w-36 h-[2px] bg-gradient-to-r from-transparent via-brass-hi to-transparent"></div>
+
+      <!-- Close Button -->
+      <button
+        id="closeBookingBtn"
+        type="button"
+        aria-label="Close booking modal"
+        class="absolute top-5 right-5 z-20 w-8 h-8 rounded-full flex items-center justify-center text-brass-hi/80 hover:text-brass-hi hover:bg-brass/15 transition text-lg leading-none cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <!-- Left Luxury Barber Chair Panel -->
+      <div class="hidden md:flex flex-col justify-between relative min-h-[580px] p-7 border-r border-brass-hi/20 bg-[#07080c] overflow-hidden">
+        <img
+          src="images/booking-chair.jpg"
+          alt="Luxury black and gold leather barber chair"
+          class="absolute inset-0 w-full h-full object-cover object-bottom"
+        />
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-[#08090d]/95 via-[#08090d]/35 to-[#08090d]/70"></div>
+
+        <!-- Top Emblem & Script -->
+        <div class="relative z-10 flex flex-col items-center text-center pt-1">
+          <svg class="w-14 h-14 text-brass-hi drop-shadow-[0_2px_12px_rgba(210,166,90,0.45)] mb-1.5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 14l4-6 6 4 6-4 4 6H22z" fill="currentColor" />
+            <circle cx="22" cy="48" r="5" />
+            <circle cx="42" cy="48" r="5" />
+            <line x1="25" y1="44" x2="43" y2="20" />
+            <line x1="39" y1="44" x2="21" y2="20" />
+          </svg>
+          <span class="font-serif tracking-[0.14em] text-[22px] leading-none text-brass-hi uppercase">BARBERSHOP</span>
+          <div class="flex items-center gap-2 mt-1.5">
+            <span class="w-7 h-px bg-brass-hi/55"></span>
+            <span class="font-mono text-[9px] tracking-[0.28em] text-brass-hi/90 uppercase">Premium Style</span>
+            <span class="w-7 h-px bg-brass-hi/55"></span>
+          </div>
+
+          <div class="mt-6 space-y-0.5">
+            <p class="font-serif italic text-bone text-[26px] leading-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">Reserve your seat</p>
+            <p class="font-serif italic text-brass-hi text-[26px] leading-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">Book Appointment</p>
+            <div class="w-36 h-[2px] mx-auto mt-2 bg-gradient-to-r from-transparent via-brass-hi to-transparent"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Social Circles -->
+        <div class="relative z-10 flex items-center justify-center gap-3 pt-6">
+          <a id="modalSocialFb" href="https://facebook.com/harlowandsons" target="_blank" rel="noopener" class="w-9 h-9 rounded-full border border-brass-hi/55 bg-black/60 backdrop-blur-sm flex items-center justify-center text-brass-hi hover:bg-brass hover:text-ink transition" aria-label="Facebook">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.5-1.5h1.7V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V11H7.5v3h2.8v8h3.2z"/></svg>
+          </a>
+          <a id="modalSocialIg" href="https://instagram.com/harlowandsons" target="_blank" rel="noopener" class="w-9 h-9 rounded-full border border-brass-hi/55 bg-black/60 backdrop-blur-sm flex items-center justify-center text-brass-hi hover:bg-brass hover:text-ink transition" aria-label="Instagram">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a id="modalSocialTt" href="https://tiktok.com/@harlowandsons" target="_blank" rel="noopener" class="w-9 h-9 rounded-full border border-brass-hi/55 bg-black/60 backdrop-blur-sm flex items-center justify-center text-brass-hi hover:bg-brass hover:text-ink transition" aria-label="TikTok">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.8a8.18 8.18 0 0 0 4.76 1.52V6.87a4.84 4.84 0 0 1-1-.18z"/></svg>
+          </a>
+          <a id="modalSocialMaps" href="https://maps.google.com/?q=Casablanca" target="_blank" rel="noopener" class="w-9 h-9 rounded-full border border-brass-hi/55 bg-black/60 backdrop-blur-sm flex items-center justify-center text-brass-hi hover:bg-brass hover:text-ink transition" aria-label="Google Maps Location">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="p-6 sm:p-8 space-y-5 bg-gradient-to-br from-[#10131c] via-[#0c0f16] to-[#080a0f]">
+        <div class="flex items-center gap-3.5 pr-8">
+          <span class="w-12 h-12 rounded-full border border-brass-hi/50 bg-brass/10 flex items-center justify-center text-brass-hi shrink-0 shadow-[0_0_24px_rgba(210,166,90,0.22)]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="font-sans font-extrabold text-xl sm:text-2xl text-bone tracking-tight">
+              Book <span class="text-brass-hi">Appointment</span>
+            </h2>
+            <p class="text-xs text-bone/60 mt-0.5">Fill in the details below to book your appointment</p>
+          </div>
+        </div>
+
+        <!-- Ornamental Divider -->
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-px bg-gradient-to-r from-transparent via-brass-hi/45 to-brass-hi/20"></div>
+          <span class="text-brass-hi text-sm">✂</span>
+          <div class="flex-1 h-px bg-gradient-to-l from-transparent via-brass-hi/45 to-brass-hi/20"></div>
+        </div>
+
+        <form id="publicBookingForm" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <label class="block space-y-1.5">
+              <span class="flex items-center gap-1.5 text-xs font-medium text-bone/90">
+                <span class="text-brass-hi">◉</span> Your Name
+              </span>
+              <div class="relative">
+                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-bone/45 text-xs">◉</span>
+                <input id="bookName" type="text" required placeholder="Full name" class="w-full bg-[#12151f] border border-brass-hi/30 rounded-lg pl-8 pr-3.5 py-2.5 text-sm text-bone placeholder:text-bone/35 focus:outline-none focus:border-brass-hi transition" />
+              </div>
+            </label>
+            <label class="block space-y-1.5">
+              <span class="flex items-center gap-1.5 text-xs font-medium text-bone/90">
+                <span class="text-brass-hi">☏</span> Phone
+              </span>
+              <div class="relative">
+                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-bone/45 text-xs">☏</span>
+                <input id="bookPhone" type="tel" required placeholder="+212 6..." class="w-full bg-[#12151f] border border-brass-hi/30 rounded-lg pl-8 pr-3.5 py-2.5 text-sm text-bone placeholder:text-bone/35 focus:outline-none focus:border-brass-hi transition" />
+              </div>
+            </label>
+          </div>
+
+          <label class="block space-y-1.5">
+            <span class="flex items-center gap-1.5 text-xs font-medium text-bone/90">
+              <span class="text-brass-hi">✉</span> Email
+            </span>
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-bone/45 text-xs">✉</span>
+              <input id="bookEmail" type="email" placeholder="you@example.com" class="w-full bg-[#12151f] border border-brass-hi/30 rounded-lg pl-8 pr-3.5 py-2.5 text-sm text-bone placeholder:text-bone/35 focus:outline-none focus:border-brass-hi transition" />
+            </div>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <label class="block space-y-1.5">
+              <span class="flex items-center gap-1.5 text-xs font-medium text-bone/90">
+                <span class="text-brass-hi">✂</span> Service
+              </span>
+              <div class="relative">
+                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brass-hi/80 text-xs">✂</span>
+                <select id="bookService" class="w-full bg-[#12151f] border border-brass-hi/30 rounded-lg pl-8 pr-3 py-2.5 text-sm text-bone focus:outline-none focus:border-brass-hi transition"></select>
+              </div>
+            </label>
+            <label class="block space-y-1.5">
+              <span class="flex items-center gap-1.5 text-xs font-medium text-bone/90">
+                <span class="text-brass-hi">★</span> Barber
+              </span>
+              <div class="relative">
+                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brass-hi/80 text-xs">◉</span>
+                <select id="bookBarber" class="w-full bg-[#12151f] border border-brass-hi/30 rounded-lg pl-8 pr-3 py-2.5 text-sm text-bone focus:outline-none focus:border-brass-hi transition"></select>
+              </div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <label class="block space-y-1.5">
+              <span class="flex items-center gap-1.5 text-xs font-medium text-bone/90">
+                <span class="text-brass-hi">◫</span> Date
+              </span>
+              <input id="bookDate" type="date" required class="w-full bg-[#12151f] border border-brass-hi/30 rounded-lg px-3.5 py-2.5 text-sm text-bone focus:outline-none focus:border-brass-hi transition" />
+            </label>
+            <label class="block space-y-1.5">
+              <span class="flex items-center gap-1.5 text-xs font-medium text-bone/90">
+                <span class="text-brass-hi">◷</span> Time
+              </span>
+              <div class="relative">
+                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brass-hi/80 text-xs">◷</span>
+                <select id="bookTime" class="w-full bg-[#12151f] border border-brass-hi/30 rounded-lg pl-8 pr-3 py-2.5 text-sm text-bone focus:outline-none focus:border-brass-hi transition"></select>
+              </div>
+            </label>
+          </div>
+
+          <p id="bookNotice" class="hidden text-xs font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-3"></p>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 mt-1 rounded-lg bg-gradient-to-r from-[#b88635] via-[#e3b96b] to-[#b88635] text-ink font-sans font-bold text-sm tracking-wide shadow-[0_10px_30px_rgba(210,166,90,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] hover:brightness-110 transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>◫</span>
+            <span>Confirm Booking</span>
+            <span aria-hidden="true">›</span>
+          </button>
+
+          <div class="flex items-center gap-3 pt-1 text-[11px] text-bone/45">
+            <span class="flex-1 h-px bg-white/10"></span>
+            <span class="flex items-center gap-1.5"><span class="text-brass-hi">⛨</span> Your information is safe and secure</span>
+            <span class="flex-1 h-px bg-white/10"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lenis & MP4Box.js -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mp4box@0.5.3/dist/mp4box.all.min.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

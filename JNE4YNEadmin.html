@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-[#07090E] text-[#F1EEE8] antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harlow &amp; Sons — Barbershop Management CRM</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0F141E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600..900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07090E',
+            carbon: '#0E121B',
+            card: '#131824',
+            stroke: '#212838',
+            ink: '#141821',
+            brass: '#B8893A',
+            'brass-hi': '#D2A65A',
+            bone: '#F1EEE8'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"DM Mono"', 'monospace'],
+            archivo: ['Archivo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .font-wide {
+      font-family: 'Archivo', sans-serif;
+      font-stretch: 125%;
+      font-variation-settings: "wdth" 125;
+      text-transform: uppercase;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #07090E; }
+    ::-webkit-scrollbar-thumb { background: #252C3D; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-obsidian text-bone font-sans min-h-screen flex flex-col">
+
+  <!-- Admin Login Gate -->
+  <div
+    id="loginGate"
+    class="fixed inset-0 z-50 bg-obsidian/98 backdrop-blur-xl flex items-center justify-center p-6"
+  >
+    <div class="w-full max-w-md bg-carbon border border-brass-hi/25 rounded-xl p-8 shadow-[0_24px_80px_rgba(0,0,0,0.8)] space-y-6">
+      <div class="text-center space-y-2">
+        <p class="font-mono text-[11px] tracking-[0.25em] uppercase text-brass-hi">Harlow &amp; Sons</p>
+        <h1 class="font-wide font-black text-2xl text-bone">CRM Admin Access</h1>
+        <p class="text-xs text-bone/60">Sign in to manage bookings, barbers, revenue, and site settings.</p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <label class="block space-y-1.5">
+          <span class="text-xs font-mono uppercase text-bone/70">Admin Email</span>
+          <input
+            id="loginEmail"
+            type="email"
+            required
+            value="admin@harlow.ma"
+            class="w-full bg-obsidian border border-stroke rounded-lg px-3.5 py-2.5 text-sm text-bone focus:outline-none focus:border-brass-hi"
+          />
+        </label>
+        <label class="block space-y-1.5">
+          <span class="text-xs font-mono uppercase text-bone/70">Password</span>
+          <input
+            id="loginPassword"
+            type="password"
+            required
+            value="harlow2024"
+            class="w-full bg-obsidian border border-stroke rounded-lg px-3.5 py-2.5 text-sm text-bone focus:outline-none focus:border-brass-hi"
+          />
+        </label>
+        <p id="loginError" class="text-xs text-red-400 hidden">Invalid credentials.</p>
+        <button
+          type="submit"
+          class="w-full py-3 rounded-lg bg-gradient-to-b from-brass-hi to-brass text-ink font-wide font-bold text-xs tracking-wider hover:brightness-110 transition cursor-pointer"
+        >
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <div class="pt-3 border-t border-stroke text-center text-[11px] font-mono text-bone/45">
+        Default: admin@harlow.ma / harlow2024
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 bg-carbon/90 backdrop-blur-md border-b border-stroke px-5 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5">
+      <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded border border-stroke text-bone/80 hover:text-brass-hi">
+        ☰
+      </button>
+      <span class="font-wide font-extrabold text-brass-hi tracking-[0.14em] text-sm sm:text-base">
+        HARLOW &amp; SONS
+      </span>
+      <span class="text-[11px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded bg-obsidian border border-brass-hi/30 text-brass-hi">
+        CRM v2
+      </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span id="saveStatus" class="text-xs font-mono text-bone/55 hidden sm:inline mr-2">Synced</span>
+      <a
+        href="index.html"
+        target="_blank"
+        rel="noopener"
+        class="px-3.5 py-2 text-[11px] font-wide font-bold tracking-wider border border-stroke rounded-lg hover:border-brass-hi hover:text-brass-hi transition"
+      >
+        Live Site ↗
+      </a>
+      <button
+        id="saveAllBtn"
+        type="button"
+        class="px-4 py-2 text-[11px] font-wide font-bold tracking-wider bg-gradient-to-b from-brass-hi to-brass text-ink rounded-lg hover:brightness-110 transition cursor-pointer"
+      >
+        Save All
+      </button>
+      <button
+        id="logoutBtn"
+        type="button"
+        class="px-3.5 py-2 text-[11px] font-wide font-bold tracking-wider border border-red-500/30 text-red-300 rounded-lg hover:bg-red-500/10 transition cursor-pointer"
+      >
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <div class="flex-1 flex max-w-[1600px] w-full mx-auto relative">
+    <!-- Sidebar (10 Sections) -->
+    <aside
+      id="sidebar"
+      class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-carbon border-r border-stroke p-4 flex flex-col gap-1 -translate-x-full lg:translate-x-0 transition-transform duration-300 pt-20 lg:pt-5"
+    >
+      <p class="px-3 pb-2 text-[10px] font-mono uppercase tracking-[0.2em] text-bone/40">Management</p>
+      <nav id="tabNav" class="flex flex-col gap-1 overflow-y-auto">
+        <button data-tab="dashboard" class="tab-btn active flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition bg-gradient-to-r from-brass-hi to-brass text-ink">
+          <span>◈</span><span>Dashboard</span>
+        </button>
+        <button data-tab="appointments" class="tab-btn flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition text-bone/75 hover:bg-card hover:text-bone">
+          <span>◷</span><span>Appointments</span>
+        </button>
+        <button data-tab="clients" class="tab-btn flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition text-bone/75 hover:bg-card hover:text-bone">
+          <span>◉</span><span>Clients</span>
+        </button>
+        <button data-tab="barbers" class="tab-btn flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition text-bone/75 hover:bg-card hover:text-bone">
+          <span>✂</span><span>Barbers</span>
+        </button>
+        <button data-tab="services" class="tab-btn flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition text-bone/75 hover:bg-card hover:text-bone">
+          <span>✦</span><span>Services</span>
+        </button>
+        <button data-tab="payments" class="tab-btn flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition text-bone/75 hover:bg-card hover:text-bone">
+          <span>◎</span><span>Payments</span>
+        </button>
+        <button data-tab="reviews" class="tab-btn flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition text-bone/75 hover:bg-card hover:text-bone">
+          <span>★</span><span>Reviews</span>
+        </button>
+        <button data-tab="hours" class="tab-btn flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition text-bone/75 hover:bg-card hover:text-bone">
+          <span>◴</span><span>Working Hours</span>
+        </button>
+        <button data-tab="settings" class="tab-btn flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition text-bone/75 hover:bg-card hover:text-bone">
+          <span>⚙</span><span>Settings</span>
+        </button>
+        <button data-tab="security" class="tab-btn flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition text-bone/75 hover:bg-card hover:text-bone">
+          <span>⛨</span><span>Admin &amp; Security</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-5 lg:p-8 space-y-6 overflow-x-hidden">
+
+      <!-- 1. DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-hi">Overview</p>
+            <h1 class="font-wide font-black text-2xl text-bone mt-1">Dashboard</h1>
+          </div>
+          <span class="font-mono text-xs text-bone/50">Today · 2026-12-20</span>
+        </div>
+
+        <!-- KPI Cards -->
+        <div id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4"></div>
+
+        <!-- Chart + Top Barbers -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <div class="xl:col-span-2 bg-card border border-stroke rounded-xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-wide font-bold text-sm text-bone">Monthly Revenue Chart</h2>
+              <span class="font-mono text-xs text-brass-hi">Last 6 Months (DH)</span>
+            </div>
+            <div id="revenueChart" class="h-56 flex items-end gap-4 pt-6"></div>
+          </div>
+
+          <div class="bg-card border border-stroke rounded-xl p-6 space-y-4">
+            <h2 class="font-wide font-bold text-sm text-bone">Top Barbers</h2>
+            <div id="topBarbersList" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Today's & Latest Bookings -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div class="bg-card border border-stroke rounded-xl p-6 space-y-4">
+            <h2 class="font-wide font-bold text-sm text-brass-hi">Today's Appointments</h2>
+            <div id="todayAppointmentsList" class="space-y-2.5"></div>
+          </div>
+          <div class="bg-card border border-stroke rounded-xl p-6 space-y-4">
+            <h2 class="font-wide font-bold text-sm text-bone">Latest Bookings</h2>
+            <div id="latestBookingsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. APPOINTMENTS -->
+      <section id="tab-appointments" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-hi">Schedule</p>
+            <h1 class="font-wide font-black text-2xl text-bone mt-1">Appointments</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="apptFilterStatus" class="bg-card border border-stroke rounded-lg px-3 py-2 text-xs text-bone focus:outline-none focus:border-brass-hi">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <button id="toggleCalendarBtn" type="button" class="px-3.5 py-2 text-xs font-wide font-bold tracking-wider border border-stroke rounded-lg hover:border-brass-hi transition cursor-pointer">
+              Calendar View
+            </button>
+            <button id="newApptBtn" type="button" class="px-4 py-2 text-xs font-wide font-bold tracking-wider bg-brass text-ink rounded-lg hover:bg-brass-hi transition cursor-pointer">
+              + New Booking
+            </button>
+          </div>
+        </div>
+
+        <!-- Add/Edit Appointment Form -->
+        <form id="apptForm" class="hidden bg-card border border-brass-hi/30 rounded-xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+          <input type="hidden" id="apptEditId" />
+          <label class="block space-y-1">
+            <span class="text-[11px] font-mono uppercase text-bone/60">Client</span>
+            <input id="apptClient" type="text" required placeholder="Client name" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-[11px] font-mono uppercase text-bone/60">Barber</span>
+            <select id="apptBarber" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone"></select>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-[11px] font-mono uppercase text-bone/60">Service</span>
+            <input id="apptService" type="text" required placeholder="Haircut + Beard" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-[11px] font-mono uppercase text-bone/60">Date</span>
+            <input id="apptDate" type="date" required class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-[11px] font-mono uppercase text-bone/60">Time</span>
+            <input id="apptTime" type="time" required class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+          </label>
+          <div class="flex gap-2">
+            <button type="submit" class="flex-1 py-2 bg-brass text-ink font-wide font-bold text-xs rounded hover:bg-brass-hi cursor-pointer">Save</button>
+            <button id="cancelApptFormBtn" type="button" class="px-3 py-2 border border-stroke text-xs rounded hover:border-bone cursor-pointer">✕</button>
+          </div>
+        </form>
+
+        <div id="appointmentsTableWrap" class="bg-card border border-stroke rounded-xl overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="border-b border-stroke text-[11px] font-mono uppercase text-bone/50">
+              <tr>
+                <th class="p-4">Client</th>
+                <th class="p-4">Barber</th>
+                <th class="p-4">Service</th>
+                <th class="p-4">Date &amp; Time</th>
+                <th class="p-4">Price</th>
+                <th class="p-4">Status</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentsBody" class="divide-y divide-stroke/60"></tbody>
+          </table>
+        </div>
+
+        <div id="appointmentsCalendar" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- 3. CLIENTS -->
+      <section id="tab-clients" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-hi">Directory</p>
+            <h1 class="font-wide font-black text-2xl text-bone mt-1">Clients</h1>
+          </div>
+          <div class="flex gap-2">
+            <input id="clientSearch" type="search" placeholder="Search clients..." class="bg-card border border-stroke rounded-lg px-3.5 py-2 text-xs text-bone focus:outline-none focus:border-brass-hi" />
+            <button id="addClientBtn" type="button" class="px-4 py-2 text-xs font-wide font-bold tracking-wider bg-brass text-ink rounded-lg hover:bg-brass-hi transition cursor-pointer">
+              + Add Client
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-card border border-stroke rounded-xl overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="border-b border-stroke text-[11px] font-mono uppercase text-bone/50">
+              <tr>
+                <th class="p-4">Client Name</th>
+                <th class="p-4">Phone</th>
+                <th class="p-4">Email</th>
+                <th class="p-4">Visits</th>
+                <th class="p-4">Last Visit</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="clientsBody" class="divide-y divide-stroke/60"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. BARBERS -->
+      <section id="tab-barbers" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-hi">Team</p>
+            <h1 class="font-wide font-black text-2xl text-bone mt-1">Barbers</h1>
+          </div>
+          <button id="addBarberBtn" type="button" class="px-4 py-2 text-xs font-wide font-bold tracking-wider bg-brass text-ink rounded-lg hover:bg-brass-hi transition cursor-pointer">
+            + Add Barber
+          </button>
+        </div>
+
+        <div id="barbersGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- 5. SERVICES (Synced with Landing Page) -->
+      <section id="tab-services" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-hi">Menu &amp; Landing Page Sync</p>
+            <h1 class="font-wide font-black text-2xl text-bone mt-1">Services</h1>
+          </div>
+          <button id="addServiceBtn" type="button" class="px-4 py-2 text-xs font-wide font-bold tracking-wider bg-brass text-ink rounded-lg hover:bg-brass-hi transition cursor-pointer">
+            + Add Service
+          </button>
+        </div>
+
+        <div id="servicesList" class="space-y-4"></div>
+      </section>
+
+      <!-- 6. PAYMENTS & REVENUE -->
+      <section id="tab-payments" class="tab-panel hidden space-y-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-hi">Finance</p>
+          <h1 class="font-wide font-black text-2xl text-bone mt-1">Payments &amp; Revenue</h1>
+        </div>
+
+        <div id="paymentStats" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+
+        <div class="bg-card border border-stroke rounded-xl overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="border-b border-stroke text-[11px] font-mono uppercase text-bone/50">
+              <tr>
+                <th class="p-4">Client</th>
+                <th class="p-4">Service</th>
+                <th class="p-4">Date</th>
+                <th class="p-4">Method</th>
+                <th class="p-4">Amount</th>
+                <th class="p-4">Payment Status</th>
+                <th class="p-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="paymentsBody" class="divide-y divide-stroke/60"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. REVIEWS -->
+      <section id="tab-reviews" class="tab-panel hidden space-y-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-hi">Feedback</p>
+          <h1 class="font-wide font-black text-2xl text-bone mt-1">Client Reviews</h1>
+        </div>
+
+        <div id="reviewsList" class="space-y-4"></div>
+      </section>
+
+      <!-- 8. WORKING HOURS -->
+      <section id="tab-hours" class="tab-panel hidden space-y-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-hi">Availability</p>
+          <h1 class="font-wide font-black text-2xl text-bone mt-1">Working Hours &amp; Days Off</h1>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <div class="xl:col-span-2 bg-card border border-stroke rounded-xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-wide font-bold text-sm text-bone">Weekly Schedule</h2>
+              <label class="flex items-center gap-2 text-xs font-mono text-bone/70">
+                <span>Slot Interval:</span>
+                <select id="slotMinutes" class="bg-obsidian border border-stroke rounded px-2 py-1 text-bone">
+                  <option value="15">15 min</option>
+                  <option value="30">30 min</option>
+                  <option value="45">45 min</option>
+                  <option value="60">60 min</option>
+                </select>
+              </label>
+            </div>
+            <div id="workingDaysList" class="space-y-2.5"></div>
+          </div>
+
+          <div class="bg-card border border-stroke rounded-xl p-6 space-y-4">
+            <h2 class="font-wide font-bold text-sm text-brass-hi">Holidays &amp; Days Off</h2>
+            <form id="dayOffForm" class="space-y-2">
+              <input id="dayOffDate" type="date" required class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+              <div class="flex gap-2">
+                <input id="dayOffReason" type="text" required placeholder="Reason (e.g. Eid, Maintenance)" class="flex-1 bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+                <button type="submit" class="px-3.5 py-2 bg-brass text-ink font-wide font-bold text-xs rounded hover:bg-brass-hi cursor-pointer">Add</button>
+              </div>
+            </form>
+            <div id="daysOffList" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. WEBSITE SETTINGS -->
+      <section id="tab-settings" class="tab-panel hidden space-y-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-hi">Site &amp; Branding</p>
+          <h1 class="font-wide font-black text-2xl text-bone mt-1">Website Settings</h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-card border border-stroke rounded-xl p-6 space-y-4">
+            <h2 class="font-wide font-bold text-sm text-brass-hi">Brand, Hero &amp; Story</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block space-y-1">
+                <span class="text-[11px] font-mono uppercase text-bone/60">Shop Name</span>
+                <input id="brandWordmark" type="text" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[11px] font-mono uppercase text-bone/60">Payoff Line</span>
+                <input id="brandPayoff" type="text" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+              </label>
+            </div>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-mono uppercase text-bone/60">Logo URL (optional)</span>
+              <input id="contactLogoUrl" type="text" placeholder="images/logo.png" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs font-mono text-bone" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-mono uppercase text-bone/60">Hero Street Poster URL</span>
+              <input id="heroPosterUrl" type="url" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs font-mono text-bone" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-mono uppercase text-bone/60">Story Paragraph</span>
+              <textarea id="storyBody" rows="3" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone"></textarea>
+            </label>
+          </div>
+
+          <div class="bg-card border border-stroke rounded-xl p-6 space-y-4">
+            <h2 class="font-wide font-bold text-sm text-brass-hi">Contact, Maps &amp; Social Media</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block space-y-1">
+                <span class="text-[11px] font-mono uppercase text-bone/60">Phone</span>
+                <input id="contactPhone" type="text" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[11px] font-mono uppercase text-bone/60">Email</span>
+                <input id="contactEmail" type="email" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+              </label>
+            </div>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-mono uppercase text-bone/60">Address</span>
+              <input id="contactAddress" type="text" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-mono uppercase text-bone/60">Google Maps Link</span>
+              <input id="contactMaps" type="url" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs font-mono text-bone" />
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="block space-y-1">
+                <span class="text-[11px] font-mono uppercase text-bone/60">Instagram</span>
+                <input id="socialIg" type="url" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs font-mono text-bone" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[11px] font-mono uppercase text-bone/60">Facebook</span>
+                <input id="socialFb" type="url" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs font-mono text-bone" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[11px] font-mono uppercase text-bone/60">TikTok</span>
+                <input id="socialTt" type="url" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs font-mono text-bone" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Theme Colors + Price Calculators + Backup -->
+        <div class="bg-card border border-stroke rounded-xl p-6 space-y-4">
+          <h2 class="font-wide font-bold text-sm text-bone">Theme Colors</h2>
+          <div id="themeColorsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3"></div>
+        </div>
+
+        <div class="bg-card border border-stroke rounded-xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-wide font-bold text-sm text-bone">Receipt Price Lists (3 Calculators)</h2>
+            <div class="flex gap-2">
+              <button id="exportJsonBtn" type="button" class="px-3.5 py-2 text-xs font-wide font-bold border border-brass-hi/40 text-brass-hi rounded hover:bg-brass-hi/10 cursor-pointer">Export JSON</button>
+              <label class="px-3.5 py-2 text-xs font-wide font-bold border border-stroke rounded hover:border-bone cursor-pointer">
+                Import JSON
+                <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+              </label>
+              <button id="resetAllBtn" type="button" class="px-3.5 py-2 text-xs font-wide font-bold border border-red-500/40 text-red-300 rounded hover:bg-red-500/10 cursor-pointer">Reset</button>
+            </div>
+          </div>
+          <div id="calculatorsList" class="grid grid-cols-1 xl:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- 10. ADMIN & SECURITY -->
+      <section id="tab-security" class="tab-panel hidden space-y-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-brass-hi">Access Control</p>
+          <h1 class="font-wide font-black text-2xl text-bone mt-1">Admin &amp; Security</h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <form id="passwordForm" class="bg-card border border-stroke rounded-xl p-6 space-y-4">
+            <h2 class="font-wide font-bold text-sm text-brass-hi">Change Admin Password</h2>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-mono uppercase text-bone/60">Admin Email</span>
+              <input id="secEmail" type="email" required class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-mono uppercase text-bone/60">New Password</span>
+              <input id="secNewPass" type="password" required minlength="4" placeholder="Enter new password" class="w-full bg-obsidian border border-stroke rounded px-3 py-2 text-xs text-bone" />
+            </label>
+            <button type="submit" class="px-4 py-2 bg-brass text-ink font-wide font-bold text-xs rounded hover:bg-brass-hi cursor-pointer">
+              Update Password
+            </button>
+          </form>
+
+          <div class="bg-card border border-stroke rounded-xl p-6 space-y-4">
+            <h2 class="font-wide font-bold text-sm text-bone">Admin Roles &amp; Team</h2>
+            <div id="adminsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div class="bg-card border border-stroke rounded-xl p-6 space-y-4">
+          <h2 class="font-wide font-bold text-sm text-brass-hi">Admin Activity Log</h2>
+          <div id="activityLogsList" class="space-y-2 font-mono text-xs max-h-72 overflow-y-auto"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-lg bg-brass text-ink font-wide font-bold text-xs tracking-wider shadow-2xl opacity-0 pointer-events-none translate-y-2 transition-all duration-300"
+  >
+    Saved!
+  </div>
+
+  <script type="module" src="./src/admin.js"></script>
+</body>
+</html>
